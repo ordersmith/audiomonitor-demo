@@ -1,0 +1,38 @@
+name: demo
+
+on: [push, pull_request]
+
+jobs:
+  sborka:
+    name: Сборка
+    runs-on: ubuntu-latest
+    steps:
+      - name: Получить код
+        uses: actions/checkout@v4
+
+      - name: Настроить Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Установить зависимости
+        run: pip install -e ".[dev]"
+
+      - name: Тесты
+        run: python -m pytest -q
+
+      - name: Подготовить данные (проверка генератора)
+        run: python -m gen --период 2026-10 --выход out/ci_data
+
+      - name: Собрать демо
+        run: python -m am собрать месячный --период 2026-10 --всё --выход out/ci
+
+      - name: Прогон не меняет файлы репозитория
+        run: test -z "$(git status --porcelain)"
+
+      - name: Артефакты
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-output
+          path: out/ci/
