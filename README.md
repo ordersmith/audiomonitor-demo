@@ -407,12 +407,6 @@ am настройки                    # действующие парамет
 
 В наборе 10 филиалов, 50 операторов и 15 000 звонков за август, сентябрь и октябрь 2026 года.
 
-## English summary
-
-This demo builds monthly quality reports for ten call centers. The [October 2026 sample](demo_out/2026-10/) includes Excel reports, a PowerPoint presentation, branch archives and data quality checks. All 34 files are available to inspect without running the code.
-
-The pipeline runs independent stages in parallel and checks input snapshots using SHA-256. By default, a critical error stops the run before the archives are created. Use `--всё` for a full rebuild or omit it to reuse previous results.
-
 ## Лицензия
 
 MIT — см. [LICENSE](LICENSE).
