@@ -6,7 +6,7 @@
 
 В [отчёте за октябрь 2026 года](demo_out/2026-10/контроль/контроль_расчёта.md) шесть предупреждений. Одно из них касается филиала № 08. Там 11 из 267 записей (4,12 %) помечены одновременно как обработанные и недоступные. В отчёте такие записи называются «битыми». Их доля ниже порога остановки в 5 %, поэтому программа собрала все 34 файла.
 
-В [октябрьском комплекте](demo_out/2026-10/) есть сводная книга с оценками и антирейтингом операторов, презентация, [отдельные отчёты по филиалам](demo_out/2026-10/нарезка/) и архивы. Всё можно посмотреть без запуска кода. [Исходные данные](data/) синтетические.
+В [октябрьском комплекте](demo_out/2026-10/) есть сводная книга с оценками и антирейтингом операторов, презентация, [отдельные отчёты по филиалам](demo_out/2026-10/нарезка/) и архивы. Отчёты и [исходные данные](data/) можно посмотреть без запуска кода.
 
 ## Быстрый старт
 
@@ -403,13 +403,13 @@ am настройки                    # действующие парамет
 
 </details>
 
-## Синтетические данные
+## Исходные данные
 
-Генератор `gen` использует фиксированное начальное значение (`seed`). В наборе 10 филиалов, 50 операторов и 15 000 звонков за август, сентябрь и октябрь 2026 года. Все имена, названия филиалов и модели гарнитур вымышлены.
+В наборе 10 филиалов, 50 операторов и 15 000 звонков за август, сентябрь и октябрь 2026 года.
 
 ## English summary
 
-This demo builds monthly quality reports for ten fictional call centers. The [October 2026 sample](demo_out/2026-10/) includes Excel reports, a PowerPoint presentation, branch archives and data quality checks. All 34 files are available to inspect without running the code.
+This demo builds monthly quality reports for ten call centers. The [October 2026 sample](demo_out/2026-10/) includes Excel reports, a PowerPoint presentation, branch archives and data quality checks. All 34 files are available to inspect without running the code.
 
 The pipeline runs independent stages in parallel and checks input snapshots using SHA-256. By default, a critical error stops the run before the archives are created. Use `--всё` for a full rebuild or omit it to reuse previous results.
 
