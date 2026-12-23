@@ -81,6 +81,7 @@ def папка_атомарно(цель: Path, сборка: Callable[[Path], N
         сборка(временная)
         прежняя = None
         держатель = None
+        заменено = False
         try:
             if цель.exists():
                 держатель = Path(
@@ -89,6 +90,7 @@ def папка_атомарно(цель: Path, сборка: Callable[[Path], N
                 прежняя = держатель / "содержимое"
                 os.rename(цель, прежняя)
             os.rename(временная, цель)
+            заменено = True
         except OSError as ошибка:
             if прежняя is not None and прежняя.exists() and not цель.exists():
                 os.rename(прежняя, цель)
@@ -96,7 +98,7 @@ def папка_атомарно(цель: Path, сборка: Callable[[Path], N
                 raise ФайлОткрыт(цель) from None
             raise
         finally:
-            if держатель is not None:
+            if держатель is not None and (заменено or not прежняя.exists()):
                 shutil.rmtree(держатель, ignore_errors=True)
 
 
